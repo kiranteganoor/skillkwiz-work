@@ -48,13 +48,17 @@ const testimonials = [
   },
 ];
 
+type Testimonial = (typeof testimonials)[number];
+
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleTestimonials, setVisibleTestimonials] = useState([]);
-  const intervalRef = useRef(null);
+  const [visibleTestimonials, setVisibleTestimonials] = useState<
+    Testimonial[]
+  >([]);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Function to get visible testimonials based on active index
-  const updateVisibleTestimonials = (index) => {
+  const updateVisibleTestimonials = (index: number) => {
     const totalTestimonials = testimonials.length;
 
     // Calculate previous, current and next indices with wrapping
@@ -116,7 +120,7 @@ export default function TestimonialsSection() {
     }
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setActiveIndex(index);
 
     // Reset interval timer when manually navigating
